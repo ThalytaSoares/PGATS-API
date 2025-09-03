@@ -1,0 +1,104 @@
+openapi: 3.0.0
+info:
+  title: User Management API
+  version: 1.0.0
+  description: A REST API for user login, registration, user queries, and value transfers.
+servers:
+  - url: http://localhost:3000
+paths:
+  /auth/register:
+    post:
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+              required:
+                - username
+                - password
+      responses:
+        '201':
+          description: User registered successfully
+        '400':
+          description: Invalid input
+
+  /auth/login:
+    post:
+      summary: Login a user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+              required:
+                - username
+                - password
+      responses:
+        '200':
+          description: User logged in successfully
+        '401':
+          description: Unauthorized
+
+  /users/{userId}:
+    get:
+      summary: Get user information
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          description: ID of the user to retrieve
+          schema:
+            type: string
+      responses:
+        '200':
+          description: User information retrieved successfully
+        '404':
+          description: User not found
+
+  /users:
+    get:
+      summary: Get all users
+      responses:
+        '200':
+          description: List of users retrieved successfully
+
+  /transfer:
+    post:
+      summary: Transfer value between users
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                fromUserId:
+                  type: string
+                toUserId:
+                  type: string
+                amount:
+                  type: number
+              required:
+                - fromUserId
+                - toUserId
+                - amount
+      responses:
+        '200':
+          description: Transfer completed successfully
+        '400':
+          description: Invalid transfer request
+        '404':
+          description: User not found
